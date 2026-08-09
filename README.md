@@ -18,9 +18,14 @@ Assistente de voz pessoal no navegador, inspirado no J.A.R.V.I.S. Feito em um ú
    - "Jarvis, pesquisar receita de bolo"
    - "Jarvis, conte uma piada"
    - "Jarvis, qual seu nome"
+   - "Jarvis, ajuda"
    - "Jarvis, desligar"
 
 O botão **TESTAR VOZ** faz o Jarvis falar uma frase de teste (usa a síntese de voz do navegador) e **LIMPAR** reinicia o histórico da conversa.
+
+### Modo texto
+
+Se preferir não usar o microfone (ou estiver em um navegador sem suporte a reconhecimento de voz), digite o comando no campo de texto abaixo dos botões e clique em **ENVIAR** — funciona com os mesmos comandos da voz, sem precisar dizer "Jarvis" antes.
 
 ## Tecnologias
 
