@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S.</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #000;
+    color: #00f0ff;
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-image: 
+      radial-gradient(ellipse at center, rgba(0, 40, 80, 0.4) 0%, transparent 70%),
+      linear-gradient(180deg, #000810 0%, #000 100%);
+  }
+
+  /* Animated grid background */
+  .grid {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(50px); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 95%;
+    max-width: 900px;
+    text-align: center;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 30px;
+  }
+
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.2rem;
+    font-weight: 900;
+    letter-spacing: 12px;
+    text-shadow: 
+      0 0 10px #00f0ff,
+      0 0 20px #00f0ff,
+      0 0 40px rgba(0, 240, 255, 0.5);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+    letter-spacing: 6px;
+    color: rgba(0, 240, 255, 0.6);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  /* Main circle / orb */
+  .orb-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 35px;
+  }
+
+  .orb {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(0, 240, 255, 0.25), transparent 60%),
+                radial-gradient(circle at center, rgba(0, 80, 120, 0.3), transparent);
+    border: 2px solid rgba(0, 240, 255, 0.4);
+    box-shadow: 
+      0 0 30px rgba(0, 240, 255, 0.3),
+      inset 0 0 40px rgba(0, 240, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.4s ease;
+  }
+
+  .orb.listening {
+    border-color: #00ff88;
+    box-shadow: 
+      0 0 50px rgba(0, 255, 136, 0.5),
+      inset 0 0 50px rgba(0, 255, 136, 0.15);
+    animation: listenPulse 1.5s ease-in-out infinite;
+  }
+
+  .orb.speaking {
+    border-color: #00f0ff;
+    box-shadow: 
+      0 0 60px rgba(0, 240, 255, 0.6),
+      inset 0 0 60px rgba(0, 240, 255, 0.2);
+    animation: speakPulse 0.8s ease-in-out infinite;
+  }
+
+  @keyframes listenPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  @keyframes speakPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(0, 240, 255, 0.5); }
+    50% { transform: scale(1.08); box-shadow: 0 0 70px rgba(0, 240, 255, 0.8); }
+  }
+
+  .orb-inner {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 20, 40, 0.6);
+  }
+
+  .mic-icon {
+    font-size: 3rem;
+    opacity: 0.9;
+  }
+
+  /* Rings around orb */
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .ring1 { width: 240px; height: 240px; animation: rotate 20s linear infinite; }
+  .ring2 { width: 270px; height: 270px; animation: rotate 30s linear infinite reverse; border-style: dashed; }
+  .ring3 { width: 300px; height: 300px; animation: rotate 40s linear infinite; opacity: 0.5; }
+
+  @keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* Status */
+  .status {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    min-height: 24px;
+    color: rgba(0, 240, 255, 0.8);
+  }
+
+  .status.listening { color: #00ff88; }
+  .status.speaking { color: #00f0ff; }
+
+  /* Chat area */
+  .chat-box {
+    background: rgba(0, 20, 40, 0.7);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    border-radius: 12px;
+    padding: 20px;
+    max-height: 220px;
+    overflow-y: auto;
+    text-align: left;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+  }
+
+  .message {
+    margin-bottom: 12px;
+    line-height: 1.5;
+    font-size: 1.05rem;
+  }
+
+  .message.user {
+    color: #a0e8ff;
+  }
+
+  .message.jarvis {
+    color: #00f0ff;
+  }
+
+  .message .label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    opacity: 0.7;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: 'Orbitron', sans-serif;
+    background: transparent;
+    border: 1px solid rgba(0, 240, 255, 0.5);
+    color: #00f0ff;
+    padding: 12px 28px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+  }
+
+  button:hover {
+    background: rgba(0, 240, 255, 0.15);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+
+  button.active {
+    background: rgba(0, 255, 136, 0.2);
+    border-color: #00ff88;
+    color: #00ff88;
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.4);
+  }
+
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Footer info */
+  .info {
+    margin-top: 30px;
+    font-size: 0.8rem;
+    color: rgba(0, 240, 255, 0.4);
+    letter-spacing: 1px;
+  }
+
+  /* Scrollbar */
+  .chat-box::-webkit-scrollbar {
+    width: 6px;
+  }
+  .chat-box::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+  }
+  .chat-box::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.3);
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+
+  <div class="container">
+    <div class="header">
+      <div class="logo">J.A.R.V.I.S.</div>
+      <div class="subtitle">Just A Rather Very Intelligent System</div>
+    </div>
+
+    <div class="orb-container">
+      <div class="ring ring1"></div>
+      <div class="ring ring2"></div>
+      <div class="ring ring3"></div>
+      <div class="orb" id="orb">
+        <div class="orb-inner">
+          <div class="mic-icon" id="micIcon">◉</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status" id="status">SISTEMAS ONLINE — Clique em ATIVAR</div>
+
+    <div class="chat-box" id="chat">
+      <div class="message jarvis">
+        <span class="label">JARVIS</span>
+        Olá, senhor. Sistemas inicializados. Estou pronto para ajudar.
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btnListen" onclick="toggleListen()">ATIVAR</button>
+      <button onclick="speak('Sistemas operacionais. Pronto para qualquer comando, senhor.')">TESTAR VOZ</button>
+      <button onclick="clearChat()">LIMPAR</button>
+    </div>
+
+    <div class="info">
+      Fale “Jarvis” + comando • Ex: “Jarvis, que horas são” • “Jarvis, abrir YouTube”
+    </div>
+  </div>
+
+<script>
+  // ========== CONFIGURAÇÃO ==========
+  const synth = window.speechSynthesis;
+  let recognition = null;
+  let isListening = false;
+  let isSpeaking = false;
+  let voices = [];
+
+  // Preferência de voz (tentamos achar uma boa em português)
+  function getBestVoice() {
+    voices = synth.getVoices();
+    // Prioridade: português do Brasil masculino > português qualquer > inglês
+    let preferred = voices.find(v => v.lang.includes('pt-BR') && v.name.toLowerCase().includes('male'));
+    if (!preferred) preferred = voices.find(v => v.lang.includes('pt-BR'));
+    if (!preferred) preferred = voices.find(v => v.lang.includes('pt'));
+    if (!preferred) preferred = voices.find(v => v.lang.includes('en') && v.name.toLowerCase().includes('daniel'));
+    if (!preferred) preferred = voices[0];
+    return preferred;
+  }
+
+  // Carrega vozes (alguns browsers precisam disso)
+  synth.onvoiceschanged = () => { voices = synth.getVoices(); };
+
+  // ========== FALAR ==========
+  function speak(text) {
+    if (isSpeaking) synth.cancel();
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voice = getBestVoice();
+    if (voice) utterance.voice = voice;
+    utterance.lang = 'pt-BR';
+    utterance.rate = 1.05;
+    utterance.pitch = 0.95;
+
+    utterance.onstart = () => {
+      isSpeaking = true;
+      setStatus('FALANDO...', 'speaking');
+      document.getElementById('orb').classList.add('speaking');
+      document.getElementById('orb').classList.remove('listening');
+    };
+
+    utterance.onend = () => {
+      isSpeaking = false;
+      document.getElementById('orb').classList.remove('speaking');
+      if (isListening) {
+        setStatus('OUVINDO... Fale agora', 'listening');
+        document.getElementById('orb').classList.add('listening');
+      } else {
+        setStatus('SISTEMAS ONLINE');
+      }
+    };
+
+    synth.speak(utterance);
+    addMessage('jarvis', text);
+  }
+
+  // ========== RECONHECIMENTO DE VOZ ==========
+  function initRecognition() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      setStatus('Seu navegador não suporta reconhecimento de voz. Use Chrome ou Edge.');
+      return null;
+    }
+
+    const rec = new SpeechRecognition();
+    rec.lang = 'pt-BR';
+    rec.continuous = true;
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+
+    rec.onstart = () => {
+      setStatus('OUVINDO... Fale agora', 'listening');
+      document.getElementById('orb').classList.add('listening');
+      document.getElementById('btnListen').classList.add('active');
+      document.getElementById('btnListen').textContent = 'DESATIVAR';
+    };
+
+    rec.onresult = (event) => {
+      const last = event.results.length - 1;
+      const text = event.results[last][0].transcript.trim().toLowerCase();
+      if (text) {
+        addMessage('user', text);
+        processCommand(text);
+      }
+    };
+
+    rec.onerror = (event) => {
+      console.log('Erro reconhecimento:', event.error);
+      if (event.error === 'not-allowed') {
+        setStatus('Permissão de microfone negada. Libere o microfone no navegador.');
+        stopListening();
+      }
+    };
+
+    rec.onend = () => {
+      // Reinicia automaticamente se ainda estiver ativo
+      if (isListening) {
+        try { rec.start(); } catch(e) {}
+      }
+    };
+
+    return rec;
+  }
+
+  function toggleListen() {
+    if (isListening) {
+      stopListening();
+    } else {
+      startListening();
+    }
+  }
+
+  function startListening() {
+    if (!recognition) recognition = initRecognition();
+    if (!recognition) return;
+
+    isListening = true;
+    try {
+      recognition.start();
+    } catch(e) {
+      console.log(e);
+    }
+  }
+
+  function stopListening() {
+    isListening = false;
+    if (recognition) {
+      try { recognition.stop(); } catch(e) {}
+    }
+    document.getElementById('orb').classList.remove('listening');
+    document.getElementById('btnListen').classList.remove('active');
+    document.getElementById('btnListen').textContent = 'ATIVAR';
+    setStatus('SISTEMAS ONLINE');
+  }
+
+  // ========== PROCESSAR COMANDOS ==========
+  function processCommand(text) {
+    // Remove a palavra Jarvis se estiver no começo
+    let cmd = text.replace(/^jarvis[,.\s]*/i, '').trim();
+
+    // Se só falou "jarvis"
+    if (!cmd || cmd === 'jarvis') {
+      speak(random([
+        'Sim, senhor?',
+        'Às ordens.',
+        'Estou ouvindo.',
+        'Pronto para ajudar.'
+      ]));
+      return;
+    }
+
+    // Comandos
+    if (match(cmd, ['olá', 'oi', 'bom dia', 'boa tarde', 'boa noite'])) {
+      speak(random([
+        'Olá, senhor. Em que posso ser útil?',
+        'Bom dia. Sistemas online.',
+        'Às suas ordens.'
+      ]));
+    }
+    else if (match(cmd, ['horas', 'que horas', 'hora'])) {
+      const agora = new Date();
+      const h = agora.getHours().toString().padStart(2, '0');
+      const m = agora.getMinutes().toString().padStart(2, '0');
+      speak(`São ${h} horas e ${m} minutos, senhor.`);
+    }
+    else if (match(cmd, ['data', 'que dia', 'dia de hoje'])) {
+      const opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      const data = new Date().toLocaleDateString('pt-BR', opts);
+      speak(`Hoje é ${data}.`);
+    }
+    else if (match(cmd, ['youtube'])) {
+      speak('Abrindo o YouTube.');
+      window.open('https://www.youtube.com', '_blank');
+    }
+    else if (match(cmd, ['google']) && !match(cmd, ['pesquisar', 'pesquise'])) {
+      speak('Abrindo o Google.');
+      window.open('https://www.google.com', '_blank');
+    }
+    else if (match(cmd, ['pesquisar', 'pesquise', 'busca', 'buscar'])) {
+      let termo = cmd.replace(/pesquisar|pesquise|busca|buscar|sobre/gi, '').trim();
+      if (termo) {
+        speak(`Pesquisando por ${termo}.`);
+        window.open(`https://www.google.com/search?q=${encodeURIComponent(termo)}`, '_blank');
+      } else {
+        speak('O que o senhor deseja que eu pesquise?');
+      }
+    }
+    else if (match(cmd, ['piada', 'contar piada'])) {
+      speak(random([
+        'Por que o computador foi ao médico? Porque ele estava com um vírus.',
+        'O que o zero disse para o oito? Que cinto bonito!',
+        'Por que o programador preferiu o frio? Porque não gostava de bugs.'
+      ]));
+    }
+    else if (match(cmd, ['quem é você', 'seu nome', 'o que você é'])) {
+      speak('Eu sou o J.A.R.V.I.S., Just A Rather Very Intelligent System. Seu assistente pessoal.');
+    }
+    else if (match(cmd, ['status', 'como você está', 'tudo bem'])) {
+      speak('Todos os sistemas estão operacionais, senhor.');
+    }
+    else if (match(cmd, ['desligar', 'sair', 'tchau', 'até logo', 'dormir'])) {
+      speak('Encerrando interface. Até logo, senhor.');
+      setTimeout(stopListening, 2500);
+    }
+    else {
+      speak(random([
+        'Ainda não tenho essa função implementada, senhor.',
+        'Poderia reformular o comando?',
+        'Não compreendi completamente.'
+      ]));
+    }
+  }
+
+  function match(text, words) {
+    return words.some(w => text.includes(w));
+  }
+
+  function random(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  // ========== UI HELPERS ==========
+  function setStatus(text, type = '') {
+    const el = document.getElementById('status');
+    el.textContent = text;
+    el.className = 'status ' + type;
+  }
+
+  function addMessage(who, text) {
+    const chat = document.getElementById('chat');
+    const div = document.createElement('div');
+    div.className = 'message ' + who;
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = who === 'user' ? 'VOCÊ' : 'JARVIS';
+    div.appendChild(label);
+    div.appendChild(document.createTextNode(text));
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function clearChat() {
+    document.getElementById('chat').innerHTML = '';
+    addMessage('jarvis', 'Histórico limpo. Pronto para novos comandos.');
+  }
+
+  // Inicia
+  window.onload = () => {
+    // Força carregar vozes
+    setTimeout(() => { voices = synth.getVoices(); }, 500);
+
+    // Avisa se o navegador não suporta reconhecimento de voz
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      document.getElementById('btnListen').disabled = true;
+      setStatus('Reconhecimento de voz indisponível. Use Chrome ou Edge.');
+    }
+  };
+</script>
+</body>
+</html>

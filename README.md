@@ -1,34 +1,55 @@
-# J.A.R.V.I.S. Web
+# Coach Lily — Aulas particulares de Jiu-Jitsu
 
-Assistente de voz pessoal no navegador, inspirado no J.A.R.V.I.S. Feito em um único arquivo HTML/CSS/JS, sem dependências externas de build — basta abrir no navegador.
+Site de página única para as aulas particulares da Lily. HTML/CSS/JS puro, sem build e sem dependências — é só abrir o `index.html`.
 
-## Como usar
+Visual construído em cima do **ORYZO AI Style Reference**: canvas quente escuro (`#100904`), tipografia creme (`#ffedd7`), tudo em caixa alta peso 500, com uma única voz em caixa mista peso 400 nos textos de 29px. Divisores tracejados de 1px, sem sombras, cada seção ocupando 100vh.
 
-1. Abra `index.html` em um navegador baseado em Chromium (Chrome ou Edge) — são os únicos com suporte completo à Web Speech API.
-2. Se abrir o arquivo direto do disco (`file://`), o reconhecimento de voz pode não funcionar em alguns navegadores. Se isso acontecer, sirva a pasta localmente:
-   ```bash
-   python3 -m http.server 8080
-   ```
-   e acesse `http://localhost:8080`.
-3. Clique em **ATIVAR** e conceda permissão de microfone quando solicitado.
-4. Fale "Jarvis" seguido de um comando, por exemplo:
-   - "Jarvis, que horas são"
-   - "Jarvis, que dia é hoje"
-   - "Jarvis, abrir YouTube"
-   - "Jarvis, pesquisar receita de bolo"
-   - "Jarvis, conte uma piada"
-   - "Jarvis, qual seu nome"
-   - "Jarvis, desligar"
+## Conteúdo do site
 
-O botão **TESTAR VOZ** faz o Jarvis falar uma frase de teste (usa a síntese de voz do navegador) e **LIMPAR** reinicia o histórico da conversa.
+| Seção | O que tem |
+|---|---|
+| Hero | Foto full-bleed, wordmark `COACH LILY`, card de credencial e card de preço |
+| Method | Reveal em 3 colunas: título / foto / texto descritivo |
+| The work | Índice de 4 focos: fundamentos, guarda e passagem, preparação para competição, defesa pessoal |
+| Private | Tabela de valores e o único botão sólido do site (`TEXT 909 721 2361`) |
+| Contact | Formulário de solicitação + telefone direto |
 
-## Tecnologias
+**Valor:** $100 por 60 minutos. **Contato:** 909 721 2361.
 
-- Web Speech API (`SpeechRecognition` para ouvir, `SpeechSynthesis` para falar)
-- HTML/CSS/JS puro, sem frameworks ou etapa de build
+## Adicionar a foto
 
-## Limitações conhecidas
+O site espera **uma** foto em:
 
-- Requer um navegador com suporte à Web Speech API (Chrome/Edge); Firefox e Safari têm suporte parcial ou nenhum.
-- A qualidade da voz sintetizada depende das vozes instaladas no sistema operacional/navegador do usuário.
-- O reconhecimento de voz precisa de permissão de microfone e, em geral, de um contexto seguro (`https://` ou `localhost`).
+```
+assets/lily-01.jpg
+```
+
+É a foto da Lily com a medalha do European. Basta salvar o arquivo com esse nome exato dentro da pasta `assets/`. Enquanto ela não estiver lá, o site mostra um placeholder discreto no lugar (não quebra o layout).
+
+A mesma foto é usada em dois tratamentos diferentes por CSS: colorida e escurecida no hero, e dessaturada em modo *void* na seção Method. Para adicionar mais fotos depois, é só duplicar o bloco `.reveal` e apontar para `assets/lily-02.jpg`, etc.
+
+## Formulário de contato
+
+Não tem back-end. Ao enviar, o formulário monta uma mensagem de SMS já preenchida (nome, telefone, foco e disponibilidade) e abre o app de mensagens do visitante apontando para 909 721 2361. Funciona direto no celular, que é de onde a maioria vai acessar.
+
+## Como rodar
+
+Abra o `index.html` no navegador, ou sirva a pasta:
+
+```bash
+python3 -m http.server 8080
+```
+
+e acesse `http://localhost:8080`.
+
+## Publicar
+
+Como é só arquivo estático, dá para publicar em GitHub Pages, Netlify ou Vercel sem configuração — é só apontar para a raiz do repositório.
+
+## Tipografia
+
+O design original usa `halyard-display-variable`, que é uma fonte paga. O site carrega **Inter** pelo Google Fonts como substituta estrutural, com fallback para a fonte do sistema caso não haja internet.
+
+---
+
+`jarvis.html` é o assistente de voz que estava neste repositório antes, mantido intacto.
