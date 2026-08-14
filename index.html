@@ -1,580 +1,748 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>J.A.R.V.I.S.</title>
+<title>Coach Lily — Private Jiu-Jitsu</title>
+<meta name="description" content="Private one-on-one Brazilian Jiu-Jitsu lessons with Coach Lily. IBJJF European Championship gold medalist. 60 minutes, $100.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+  :root {
+    /* Colors */
+    --color-warm-cream: #ffedd7;
+    --color-walnut-shadow: #100904;
+    --color-bark-brown: #382416;
+    --color-cork-border: #40372e;
+    --color-driftwood: #6c5f51;
+    --color-ember-accent: #dc5000;
 
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    /* Typography — Font Families */
+    --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-arial: 'Arial', ui-sans-serif, system-ui, sans-serif;
+
+    /* Typography — Scale */
+    --text-subheading: 18px;
+    --leading-subheading: 1;
+    --text-heading-sm: 24px;
+    --leading-heading-sm: 1.09;
+    --text-body: 29px;
+    --leading-body: 1.26;
+    --text-heading: 41px;
+    --leading-heading: 0.9;
+    --text-display: 51px;
+    --leading-display: 0.9;
+
+    /* Typography — Weights */
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+
+    /* Spacing */
+    --spacing-6: 6px;
+    --spacing-8: 8px;
+    --spacing-10: 10px;
+    --spacing-12: 12px;
+    --spacing-14: 14px;
+    --spacing-18: 18px;
+    --spacing-24: 24px;
+    --spacing-31: 31px;
+    --spacing-41: 41px;
+    --spacing-45: 45px;
+    --spacing-68: 68px;
+
+    /* Layout */
+    --card-padding: 24px;
+    --element-gap: 18px;
+
+    /* Border Radius */
+    --radius-cards: 12px;
+    --radius-inputs: 0px;
+    --radius-buttons-pill: 36px;
+    --radius-buttons-outlined: 22.5px;
   }
 
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
   body {
-    background: #000;
-    color: #00f0ff;
-    font-family: 'Rajdhani', sans-serif;
+    background: var(--color-walnut-shadow);
+    color: var(--color-warm-cream);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-medium);
+    font-feature-settings: "ss01" on;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--color-bark-brown); color: var(--color-warm-cream); }
+
+  /* ============ TYPE PRIMITIVES ============ */
+  .t-display {
+    font-size: clamp(44px, 11vw, var(--text-display));
+    line-height: var(--leading-display);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+  }
+  .t-heading {
+    font-size: clamp(31px, 6.5vw, var(--text-heading));
+    line-height: var(--leading-heading);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+  }
+  .t-heading-sm {
+    font-size: clamp(18px, 3.6vw, var(--text-heading-sm));
+    line-height: var(--leading-heading-sm);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+  }
+  .t-subheading {
+    font-size: var(--text-subheading);
+    line-height: var(--leading-subheading);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+  }
+  /* The system's only mixed-case, weight-400 voice */
+  .t-body {
+    font-size: clamp(18px, 3.4vw, var(--text-body));
+    line-height: var(--leading-body);
+    font-weight: var(--font-weight-regular);
+    text-transform: none;
+  }
+  .t-label {
+    font-size: var(--spacing-12);
+    line-height: 1.2;
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+  }
+  .t-micro {
+    font-size: var(--spacing-10);
+    line-height: 1.2;
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+  }
+  .t-legal {
+    font-family: var(--font-arial);
+    font-size: 8px;
+    line-height: 1.2;
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+  }
+  .ember { color: var(--color-ember-accent); }
+  .muted { color: var(--color-driftwood); }
+
+  /* ============ DIVIDERS ============ */
+  .rule {
+    border: 0;
+    border-top: 1px dashed var(--color-cork-border);
+    width: 100%;
+  }
+  .rule--driftwood { border-top-color: var(--color-driftwood); }
+
+  /* ============ BUTTONS ============ */
+  .btn-pill {
+    display: inline-block;
+    background: var(--color-bark-brown);
+    color: var(--color-warm-cream);
+    border: 0;
+    border-radius: var(--radius-buttons-pill);
+    padding: var(--spacing-14) var(--spacing-24);
+    font-family: inherit;
+    font-size: var(--spacing-12);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 240ms ease, color 240ms ease;
+  }
+  .btn-pill:hover, .btn-pill:focus-visible {
+    background: var(--color-warm-cream);
+    color: var(--color-walnut-shadow);
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    background: transparent;
+    color: var(--color-warm-cream);
+    border: 1px solid var(--color-warm-cream);
+    border-radius: var(--radius-buttons-outlined);
+    padding: 7.5px var(--spacing-24);
+    font-family: inherit;
+    font-size: var(--spacing-12);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 240ms ease, color 240ms ease;
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible {
+    background: var(--color-warm-cream);
+    color: var(--color-walnut-shadow);
+  }
+
+  .link-underline {
+    color: var(--color-warm-cream);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-inputs);
+    padding: 0;
+    font-family: inherit;
+    font-size: var(--spacing-12);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 240ms ease;
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible,
+  .link-underline[aria-current="true"] {
+    border-bottom: 1px dashed var(--color-cork-border);
+  }
+  .link-underline.is-solid { border-bottom-color: var(--color-warm-cream); border-bottom-style: solid; }
+
+  :focus-visible { outline: 1px dashed var(--color-warm-cream); outline-offset: 4px; }
+
+  /* ============ NAVIGATION ============ */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--element-gap);
+    padding: var(--spacing-24);
+    background: transparent;
+    mix-blend-mode: normal;
+  }
+  .nav__mark {
+    font-size: var(--spacing-14);
+    line-height: 1;
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    color: var(--color-warm-cream);
+    text-decoration: none;
+  }
+  .nav__items { display: flex; gap: var(--spacing-24); align-items: center; }
+
+  /* ============ SIDEBAR LABEL ============ */
+  .sidebar-label {
+    position: fixed;
+    right: var(--spacing-10);
+    top: 50%;
+    z-index: 30;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: center;
+    white-space: nowrap;
+    color: var(--color-warm-cream);
+    pointer-events: none;
+  }
+
+  /* ============ SECTION SHELL ============ */
+  .section {
+    position: relative;
     min-height: 100vh;
+    min-height: 100svh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--spacing-68) var(--spacing-24);
+  }
+  /* Keep content clear of the fixed vertical sidebar label on the right edge. */
+  @media (min-width: 901px) {
+    .section, .hero, .footer { padding-right: var(--spacing-68); }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100vw;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-image: 
-      radial-gradient(ellipse at center, rgba(0, 40, 80, 0.4) 0%, transparent 70%),
-      linear-gradient(180deg, #000810 0%, #000 100%);
+    justify-content: space-between;
+    gap: var(--spacing-45);
+    padding: calc(var(--spacing-68) + var(--spacing-24)) var(--spacing-24) var(--spacing-24);
   }
-
-  /* Animated grid background */
-  .grid {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-image: 
-      linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
-    animation: gridMove 20s linear infinite;
-    pointer-events: none;
+  .hero__media {
+    position: absolute;
+    inset: 0;
     z-index: 0;
   }
-
-  @keyframes gridMove {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(50px); }
-  }
-
-  .container {
-    position: relative;
-    z-index: 1;
-    width: 95%;
-    max-width: 900px;
-    text-align: center;
-  }
-
-  /* Header */
-  .header {
-    margin-bottom: 30px;
-  }
-
-  .logo {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 3.2rem;
-    font-weight: 900;
-    letter-spacing: 12px;
-    text-shadow: 
-      0 0 10px #00f0ff,
-      0 0 20px #00f0ff,
-      0 0 40px rgba(0, 240, 255, 0.5);
-    animation: pulse 3s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.85; }
-  }
-
-  .subtitle {
-    font-size: 0.95rem;
-    letter-spacing: 6px;
-    color: rgba(0, 240, 255, 0.6);
-    margin-top: 8px;
-    text-transform: uppercase;
-  }
-
-  /* Main circle / orb */
-  .orb-container {
-    position: relative;
-    width: 220px;
-    height: 220px;
-    margin: 0 auto 35px;
-  }
-
-  .orb {
+  .hero__media img {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, rgba(0, 240, 255, 0.25), transparent 60%),
-                radial-gradient(circle at center, rgba(0, 80, 120, 0.3), transparent);
-    border: 2px solid rgba(0, 240, 255, 0.4);
-    box-shadow: 
-      0 0 30px rgba(0, 240, 255, 0.3),
-      inset 0 0 40px rgba(0, 240, 255, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    transition: all 0.4s ease;
+    object-fit: cover;
+    object-position: 50% 22%;
+    filter: contrast(1.06) saturate(0.92) brightness(0.86) sepia(0.14);
   }
-
-  .orb.listening {
-    border-color: #00ff88;
-    box-shadow: 
-      0 0 50px rgba(0, 255, 136, 0.5),
-      inset 0 0 50px rgba(0, 255, 136, 0.15);
-    animation: listenPulse 1.5s ease-in-out infinite;
-  }
-
-  .orb.speaking {
-    border-color: #00f0ff;
-    box-shadow: 
-      0 0 60px rgba(0, 240, 255, 0.6),
-      inset 0 0 60px rgba(0, 240, 255, 0.2);
-    animation: speakPulse 0.8s ease-in-out infinite;
-  }
-
-  @keyframes listenPulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-  }
-
-  @keyframes speakPulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(0, 240, 255, 0.5); }
-    50% { transform: scale(1.08); box-shadow: 0 0 70px rgba(0, 240, 255, 0.8); }
-  }
-
-  .orb-inner {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    border: 1px solid rgba(0, 240, 255, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 20, 40, 0.6);
-  }
-
-  .mic-icon {
-    font-size: 3rem;
-    opacity: 0.9;
-  }
-
-  /* Rings around orb */
-  .ring {
+  .hero__media::after {
+    content: "";
     position: absolute;
-    border-radius: 50%;
-    border: 1px solid rgba(0, 240, 255, 0.2);
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(16,9,4,0.72) 0%, rgba(16,9,4,0.30) 38%, rgba(16,9,4,0.86) 100%),
+      linear-gradient(90deg, rgba(16,9,4,0.70) 0%, rgba(16,9,4,0.10) 55%, rgba(16,9,4,0.45) 100%);
   }
-  .ring1 { width: 240px; height: 240px; animation: rotate 20s linear infinite; }
-  .ring2 { width: 270px; height: 270px; animation: rotate 30s linear infinite reverse; border-style: dashed; }
-  .ring3 { width: 300px; height: 300px; animation: rotate 40s linear infinite; opacity: 0.5; }
+  /* Content sits above the photograph — scoped to the content wrappers only,
+     so it never overrides the absolutely positioned .hero__media. */
+  .hero__lockup, .hero__foot { position: relative; z-index: 1; }
 
-  @keyframes rotate {
-    from { transform: translate(-50%, -50%) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-  }
-
-  /* Status */
-  .status {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
-    min-height: 24px;
-    color: rgba(0, 240, 255, 0.8);
-  }
-
-  .status.listening { color: #00ff88; }
-  .status.speaking { color: #00f0ff; }
-
-  /* Chat area */
-  .chat-box {
-    background: rgba(0, 20, 40, 0.7);
-    border: 1px solid rgba(0, 240, 255, 0.25);
-    border-radius: 12px;
-    padding: 20px;
-    max-height: 220px;
-    overflow-y: auto;
-    text-align: left;
-    margin-bottom: 25px;
-    backdrop-filter: blur(10px);
-  }
-
-  .message {
-    margin-bottom: 12px;
-    line-height: 1.5;
-    font-size: 1.05rem;
-  }
-
-  .message.user {
-    color: #a0e8ff;
-  }
-
-  .message.jarvis {
-    color: #00f0ff;
-  }
-
-  .message .label {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    opacity: 0.7;
-    display: block;
-    margin-bottom: 2px;
-  }
-
-  /* Controls */
-  .controls {
+  .hero__lockup { max-width: 900px; }
+  .hero__tagline { margin-bottom: var(--spacing-18); color: var(--color-warm-cream); }
+  .hero__foot {
     display: flex;
-    gap: 15px;
-    justify-content: center;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--element-gap);
     flex-wrap: wrap;
   }
 
-  button {
-    font-family: 'Orbitron', sans-serif;
-    background: transparent;
-    border: 1px solid rgba(0, 240, 255, 0.5);
-    color: #00f0ff;
-    padding: 12px 28px;
-    font-size: 0.85rem;
-    letter-spacing: 2px;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: all 0.3s ease;
+  .card {
+    background: rgba(56, 36, 22, 0.62);
+    border: 1px solid var(--color-cork-border);
+    border-radius: var(--radius-cards);
+    padding: var(--card-padding);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .card--info { max-width: 440px; }
+  .card--rate { min-width: 240px; }
+  .card .rule { margin: var(--spacing-14) 0; }
+  .card__body {
+    font-size: var(--spacing-14);
+    line-height: 1.45;
+    font-weight: var(--font-weight-regular);
+    text-transform: none;
+    color: var(--color-warm-cream);
+  }
+  .card__rate {
+    font-size: var(--text-heading-sm);
+    line-height: var(--leading-heading-sm);
     text-transform: uppercase;
   }
 
-  button:hover {
-    background: rgba(0, 240, 255, 0.15);
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  /* ============ REVEAL: 3-COLUMN VOID ============ */
+  .reveal {
+    display: grid;
+    grid-template-columns: 1fr minmax(240px, 34vw) 1fr;
+    gap: var(--element-gap);
+    align-items: center;
+    width: 100%;
+  }
+  .reveal__text { max-width: 32ch; }
+  .reveal__text--right { justify-self: end; }
+  .reveal__object {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--radius-cards);
+  }
+  .reveal__object img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 18%;
+  }
+  .reveal__object--void img {
+    filter: contrast(1.12) saturate(0.34) brightness(0.82) sepia(0.30);
+  }
+  .reveal__object--void::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 62% 26%, rgba(16,9,4,0) 20%, rgba(16,9,4,0.86) 78%);
+  }
+  .reveal__caption { margin-top: var(--spacing-12); color: var(--color-warm-cream); }
+
+  /* Photo placeholder when assets/lily-01.jpg is missing */
+  .ph {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: var(--color-bark-brown);
+    border: 1px dashed var(--color-cork-border);
+    border-radius: var(--radius-cards);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--card-padding);
+  }
+  .is-missing img { display: none; }
+  .is-missing .ph { display: flex; }
+  .is-missing::after { display: none; }
+  .hero__media.is-missing { background: var(--color-walnut-shadow); }
+  .hero__media.is-missing .ph { border-radius: 0; border: 0; background: transparent; }
+
+  /* ============ INDEX LIST ============ */
+  .index { width: 100%; max-width: 1100px; }
+  .index__row {
+    display: grid;
+    grid-template-columns: 68px 1fr minmax(0, 44ch);
+    gap: var(--element-gap);
+    align-items: baseline;
+    padding: var(--spacing-31) 0;
+    border-bottom: 1px dashed var(--color-cork-border);
+  }
+  .index__row:first-of-type { border-top: 1px dashed var(--color-cork-border); }
+  .index__num { color: var(--color-driftwood); }
+  .index__desc {
+    font-size: var(--spacing-14);
+    line-height: 1.5;
+    font-weight: var(--font-weight-regular);
+    text-transform: none;
   }
 
-  button.active {
-    background: rgba(0, 255, 136, 0.2);
-    border-color: #00ff88;
-    color: #00ff88;
-    box-shadow: 0 0 25px rgba(0, 255, 136, 0.4);
+  /* ============ RATE SECTION ============ */
+  .rate { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-68); align-items: start; width: 100%; }
+  .rate__figure { display: flex; flex-direction: column; gap: var(--spacing-18); }
+  .rate__meta { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-18); max-width: 520px; }
+  .rate__list { width: 100%; }
+  .rate__list { list-style: none; display: flex; flex-direction: column; gap: var(--spacing-12); margin-bottom: var(--spacing-12); }
+  .rate__list li { display: flex; justify-content: space-between; gap: var(--spacing-18); padding-bottom: var(--spacing-12); border-bottom: 1px dashed var(--color-cork-border); }
+
+  /* ============ FORM ============ */
+  .form { display: flex; flex-direction: column; gap: var(--spacing-31); max-width: 560px; width: 100%; }
+  .field { display: flex; flex-direction: column; gap: var(--spacing-12); }
+  .field label { color: var(--color-driftwood); }
+  .field input, .field textarea, .field select {
+    background: transparent;
+    color: var(--color-warm-cream);
+    border: 0;
+    border-bottom: 1px solid var(--color-warm-cream);
+    border-radius: var(--radius-inputs);
+    padding: 1px 2px 8px;
+    font-family: inherit;
+    font-size: var(--spacing-18);
+    font-weight: var(--font-weight-regular);
+    width: 100%;
+  }
+  .field textarea { resize: vertical; min-height: 68px; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--color-driftwood); }
+  .field select option { background: var(--color-bark-brown); color: var(--color-warm-cream); }
+
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-68); align-items: start; width: 100%; }
+  .contact-direct { display: flex; flex-direction: column; gap: var(--spacing-18); }
+  .contact-direct a.big {
+    font-size: clamp(24px, 5vw, var(--text-heading));
+    line-height: var(--leading-heading);
+    text-transform: uppercase;
+    color: var(--color-warm-cream);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--color-cork-border);
+    align-self: flex-start;
+  }
+  .contact-direct a.big:hover { border-bottom-color: var(--color-warm-cream); }
+
+  /* ============ FOOTER ============ */
+  .footer { padding: var(--spacing-45) var(--spacing-24) var(--spacing-31); }
+  .footer__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--element-gap);
+    flex-wrap: wrap;
+    padding-top: var(--spacing-24);
+  }
+  .footer__links { display: flex; gap: var(--spacing-24); flex-wrap: wrap; }
+
+  /* ============ SECTION HEADER BLOCK ============ */
+  .block-head { display: flex; flex-direction: column; gap: var(--spacing-18); margin-bottom: var(--spacing-45); max-width: 900px; }
+
+  /* ============ SCROLL REVEAL ============ */
+  .fade { opacity: 0; transform: translateY(14px); transition: opacity 700ms ease, transform 700ms ease; }
+  .fade.is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .fade { opacity: 1; transform: none; transition: none; }
   }
 
-  button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .sidebar-label { display: none; }
+    .nav { padding: var(--spacing-18); }
+    .nav__items { gap: var(--spacing-14); }
+    .section { padding: var(--spacing-45) var(--spacing-18); }
+    .hero { padding: calc(var(--spacing-45) + var(--spacing-24)) var(--spacing-18) var(--spacing-18); }
+    .reveal { grid-template-columns: 1fr; gap: var(--spacing-31); }
+    .reveal__text--right { justify-self: start; }
+    .reveal__object { aspect-ratio: 3 / 4; max-width: 420px; }
+    .rate, .contact-grid { grid-template-columns: 1fr; gap: var(--spacing-41); }
+    .index__row { grid-template-columns: 41px 1fr; }
+    .index__desc { grid-column: 2 / -1; }
+    .hero__foot { flex-direction: column; align-items: stretch; }
+    .card--info, .card--rate { max-width: none; }
   }
-
-  /* Footer info */
-  .info {
-    margin-top: 30px;
-    font-size: 0.8rem;
-    color: rgba(0, 240, 255, 0.4);
-    letter-spacing: 1px;
-  }
-
-  /* Scrollbar */
-  .chat-box::-webkit-scrollbar {
-    width: 6px;
-  }
-  .chat-box::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.3);
-  }
-  .chat-box::-webkit-scrollbar-thumb {
-    background: rgba(0, 240, 255, 0.3);
-    border-radius: 3px;
+  @media (max-width: 560px) {
+    .nav__items { gap: var(--spacing-12); }
+    .nav__items .link-underline { font-size: var(--spacing-10); }
   }
 </style>
 </head>
 <body>
-  <div class="grid"></div>
 
-  <div class="container">
-    <div class="header">
-      <div class="logo">J.A.R.V.I.S.</div>
-      <div class="subtitle">Just A Rather Very Intelligent System</div>
-    </div>
+<!-- ============ FIXED NAV ============ -->
+<nav class="nav">
+  <a class="nav__mark" href="#top">Coach Lily</a>
+  <div class="nav__items">
+    <a class="link-underline" href="#top" aria-current="true">Intro</a>
+    <a class="link-underline" href="#method">Method</a>
+    <a class="link-underline" href="#private">Private</a>
+    <a class="link-underline" href="#contact">Contact</a>
+  </div>
+</nav>
 
-    <div class="orb-container">
-      <div class="ring ring1"></div>
-      <div class="ring ring2"></div>
-      <div class="ring ring3"></div>
-      <div class="orb" id="orb">
-        <div class="orb-inner">
-          <div class="mic-icon" id="micIcon">◉</div>
-        </div>
-      </div>
-    </div>
+<div class="sidebar-label t-micro">Coach Lily — 1 on 1</div>
 
-    <div class="status" id="status">SISTEMAS ONLINE — Clique em ATIVAR</div>
-
-    <div class="chat-box" id="chat">
-      <div class="message jarvis">
-        <span class="label">JARVIS</span>
-        Olá, senhor. Sistemas inicializados. Estou pronto para ajudar.
-      </div>
-    </div>
-
-    <div class="controls">
-      <button id="btnListen" onclick="toggleListen()">ATIVAR</button>
-      <button onclick="speak('Sistemas operacionais. Pronto para qualquer comando, senhor.')">TESTAR VOZ</button>
-      <button onclick="clearChat()">LIMPAR</button>
-    </div>
-
-    <div class="info">
-      Fale “Jarvis” + comando • Ex: “Jarvis, que horas são” • “Jarvis, abrir YouTube”
-    </div>
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero__media" data-photo="assets/lily-01">
+    <img alt="Coach Lily holding her gold medal at the IBJJF European Jiu-Jitsu Championship">
+    <div class="ph"><span class="t-label muted">Photo 01 — add assets/lily-01.jpg</span></div>
   </div>
 
+  <div class="hero__lockup">
+    <p class="hero__tagline t-label">Private Brazilian Jiu-Jitsu — One student, one hour</p>
+    <h1 class="t-display">Coach Lily</h1>
+  </div>
+
+  <div class="hero__foot">
+    <div class="card card--info">
+      <p class="t-label">Coached by Lily — IBJJF European Championship gold medalist.</p>
+      <hr class="rule">
+      <p class="card__body">Competing at the highest level of the sport, now teaching it one student at a time. Every session is built around you — your body, your game, your pace.</p>
+    </div>
+
+    <div class="card card--rate">
+      <p class="t-micro muted">Private session</p>
+      <p class="card__rate" style="margin-top:10px;">60 minutes / $100</p>
+      <hr class="rule">
+      <a class="btn-ghost" href="#contact">Book a session</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ REVEAL 01 ============ -->
+<section class="section" id="method">
+  <div class="reveal">
+    <div class="reveal__text fade">
+      <h2 class="t-heading">Isn't just a class.</h2>
+    </div>
+
+    <figure class="reveal__object reveal__object--void fade" data-photo="assets/lily-01">
+      <img alt="Coach Lily in her gi and blue belt after the championship final">
+      <div class="ph"><span class="t-label muted">Photo 01 — add assets/lily-01.jpg</span></div>
+    </figure>
+
+    <div class="reveal__text reveal__text--right fade">
+      <p class="t-body">Designed to build your guard, your grips, and your instincts in the right order. Coach Lily makes the very first hour feel like it already counted.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDEX / WHAT WE TRAIN ============ -->
+<section class="section">
+  <div class="block-head fade">
+    <p class="t-micro muted">02 — The work</p>
+    <h2 class="t-heading">One student.<br>One hour.<br>Full attention.</h2>
+  </div>
+
+  <div class="index">
+    <div class="index__row fade">
+      <span class="t-label index__num">01</span>
+      <h3 class="t-heading-sm">Fundamentals</h3>
+      <p class="index__desc">Posture, frames, base, and the first grips. Built for complete beginners — no experience, no gi, no problem.</p>
+    </div>
+    <div class="index__row fade">
+      <span class="t-label index__num">02</span>
+      <h3 class="t-heading-sm">Guard &amp; passing</h3>
+      <p class="index__desc">Retention, sweeps, and the pressure passing that wins matches. Drilled live, at your pace.</p>
+    </div>
+    <div class="index__row fade">
+      <span class="t-label index__num">03</span>
+      <h3 class="t-heading-sm">Competition prep</h3>
+      <p class="index__desc">IBJJF rules, points, and the game plan for your division. Prepared by someone who competes in it.</p>
+    </div>
+    <div class="index__row fade">
+      <span class="t-label index__num">04</span>
+      <h3 class="t-heading-sm">Self-defense</h3>
+      <p class="index__desc">Distance, escapes, and control from the worst positions. Practical, calm, and repeatable under stress.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RATE ============ -->
+<section class="section" id="private">
+  <div class="rate">
+    <div class="rate__figure fade">
+      <p class="t-micro muted">03 — Private rate</p>
+      <h2 class="t-heading">One hundred dollars.<br>Sixty minutes.</h2>
+      <p class="t-body" style="max-width:28ch;">No packages to sign, no membership to cancel. Book the hour you want, train, and decide after.</p>
+    </div>
+
+    <div class="rate__meta fade">
+      <ul class="rate__list">
+        <li><span class="t-label">Private 1-on-1</span><span class="t-label">$100 / 60 min</span></li>
+        <li><span class="t-label">Partner session (2 people)</span><span class="t-label">Ask</span></li>
+        <li><span class="t-label">Gi or no-gi</span><span class="t-label">Both</span></li>
+        <li><span class="t-label">All levels</span><span class="t-label">Beginner to competitor</span></li>
+      </ul>
+      <a class="btn-pill" href="sms:+19097212361?&amp;body=Hi%20Coach%20Lily%2C%20I%27d%20like%20to%20book%20a%20private%20jiu-jitsu%20lesson.">Text 909 721 2361</a>
+      <p class="t-legal muted">* Payment due at the session. Cancellations 24 hours in advance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="block-head fade">
+    <p class="t-micro muted">04 — Contact</p>
+    <h2 class="t-heading">Book your hour.</h2>
+  </div>
+
+  <div class="contact-grid">
+    <form class="form fade" id="bookingForm" novalidate>
+      <div class="field">
+        <label class="t-micro" for="name">Your name</label>
+        <input id="name" name="name" type="text" placeholder="First and last" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label class="t-micro" for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" placeholder="(000) 000-0000" autocomplete="tel" required>
+      </div>
+      <div class="field">
+        <label class="t-micro" for="focus">Focus</label>
+        <select id="focus" name="focus">
+          <option>Fundamentals</option>
+          <option>Guard &amp; passing</option>
+          <option>Competition prep</option>
+          <option>Self-defense</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="t-micro" for="note">When works for you</label>
+        <textarea id="note" name="note" rows="2" placeholder="Weekday evenings, Saturday mornings…"></textarea>
+      </div>
+      <div>
+        <button class="btn-ghost" type="submit">Send request</button>
+        <p class="t-legal muted" id="formNote" style="margin-top:12px;">* Opens your messaging app with the request written out.</p>
+      </div>
+    </form>
+
+    <div class="contact-direct fade">
+      <p class="t-micro muted">Direct</p>
+      <a class="big" href="tel:+19097212361">909 721 2361</a>
+      <hr class="rule">
+      <p class="t-body" style="font-size:18px;">Text is fastest. Send your name, your level, and the days that work — Coach Lily replies with the open times.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <hr class="rule rule--driftwood">
+  <div class="footer__inner">
+    <div>
+      <p class="t-label">Coach Lily</p>
+      <p class="t-micro muted" style="margin-top:8px;">Private Brazilian Jiu-Jitsu — 1 on 1</p>
+    </div>
+    <div class="footer__links">
+      <a class="link-underline" href="#method">Method</a>
+      <a class="link-underline" href="#private">Private</a>
+      <a class="link-underline" href="tel:+19097212361">909 721 2361</a>
+    </div>
+    <p class="t-micro ember">Gold — IBJJF European Championship 2024</p>
+  </div>
+</footer>
+
 <script>
-  // ========== CONFIGURAÇÃO ==========
-  const synth = window.speechSynthesis;
-  let recognition = null;
-  let isListening = false;
-  let isSpeaking = false;
-  let voices = [];
+  // Photo loading: try the common extensions in turn, so the file only has to be
+  // named "lily-01" — not "lily-01.jpg" exactly. If none load, show the placeholder.
+  var PHOTO_EXTS = ['jpg', 'jpeg', 'JPG', 'JPEG', 'png', 'PNG', 'webp'];
 
-  // Preferência de voz (tentamos achar uma boa em português)
-  function getBestVoice() {
-    voices = synth.getVoices();
-    // Prioridade: português do Brasil masculino > português qualquer > inglês
-    let preferred = voices.find(v => v.lang.includes('pt-BR') && v.name.toLowerCase().includes('male'));
-    if (!preferred) preferred = voices.find(v => v.lang.includes('pt-BR'));
-    if (!preferred) preferred = voices.find(v => v.lang.includes('pt'));
-    if (!preferred) preferred = voices.find(v => v.lang.includes('en') && v.name.toLowerCase().includes('daniel'));
-    if (!preferred) preferred = voices[0];
-    return preferred;
-  }
+  document.querySelectorAll('[data-photo]').forEach(function (holder) {
+    var img = holder.querySelector('img');
+    if (!img) return;
 
-  // Carrega vozes (alguns browsers precisam disso)
-  synth.onvoiceschanged = () => { voices = synth.getVoices(); };
+    var base = holder.getAttribute('data-photo') || 'assets/lily-01';
+    var attempt = 0;
 
-  // ========== FALAR ==========
-  function speak(text) {
-    if (isSpeaking) synth.cancel();
-    
-    const utterance = new SpeechSynthesisUtterance(text);
-    const voice = getBestVoice();
-    if (voice) utterance.voice = voice;
-    utterance.lang = 'pt-BR';
-    utterance.rate = 1.05;
-    utterance.pitch = 0.95;
-
-    utterance.onstart = () => {
-      isSpeaking = true;
-      setStatus('FALANDO...', 'speaking');
-      document.getElementById('orb').classList.add('speaking');
-      document.getElementById('orb').classList.remove('listening');
-    };
-
-    utterance.onend = () => {
-      isSpeaking = false;
-      document.getElementById('orb').classList.remove('speaking');
-      if (isListening) {
-        setStatus('OUVINDO... Fale agora', 'listening');
-        document.getElementById('orb').classList.add('listening');
-      } else {
-        setStatus('SISTEMAS ONLINE');
+    var tryNext = function () {
+      if (attempt >= PHOTO_EXTS.length) {
+        holder.classList.add('is-missing');
+        return;
       }
+      img.src = base + '.' + PHOTO_EXTS[attempt++];
     };
 
-    synth.speak(utterance);
-    addMessage('jarvis', text);
+    img.addEventListener('error', tryNext);
+    img.addEventListener('load', function () { holder.classList.remove('is-missing'); });
+    tryNext();
+  });
+
+  // Scroll reveal
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.fade').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.fade').forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  // ========== RECONHECIMENTO DE VOZ ==========
-  function initRecognition() {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      setStatus('Seu navegador não suporta reconhecimento de voz. Use Chrome ou Edge.');
-      return null;
-    }
+  // Active nav item follows the section in view
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__items .link-underline'));
+  var targets = navLinks
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
 
-    const rec = new SpeechRecognition();
-    rec.lang = 'pt-BR';
-    rec.continuous = true;
-    rec.interimResults = false;
-    rec.maxAlternatives = 1;
-
-    rec.onstart = () => {
-      setStatus('OUVINDO... Fale agora', 'listening');
-      document.getElementById('orb').classList.add('listening');
-      document.getElementById('btnListen').classList.add('active');
-      document.getElementById('btnListen').textContent = 'DESATIVAR';
-    };
-
-    rec.onresult = (event) => {
-      const last = event.results.length - 1;
-      const text = event.results[last][0].transcript.trim().toLowerCase();
-      if (text) {
-        addMessage('user', text);
-        processCommand(text);
-      }
-    };
-
-    rec.onerror = (event) => {
-      console.log('Erro reconhecimento:', event.error);
-      if (event.error === 'not-allowed') {
-        setStatus('Permissão de microfone negada. Libere o microfone no navegador.');
-        stopListening();
-      }
-    };
-
-    rec.onend = () => {
-      // Reinicia automaticamente se ainda estiver ativo
-      if (isListening) {
-        try { rec.start(); } catch(e) {}
-      }
-    };
-
-    return rec;
+  if ('IntersectionObserver' in window && targets.length) {
+    var navIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (a) {
+          a.setAttribute('aria-current', a.getAttribute('href') === '#' + entry.target.id ? 'true' : 'false');
+        });
+      });
+    }, { threshold: 0.5 });
+    targets.forEach(function (t) { navIo.observe(t); });
   }
 
-  function toggleListen() {
-    if (isListening) {
-      stopListening();
-    } else {
-      startListening();
-    }
-  }
+  // Booking form composes a prefilled SMS — no backend needed.
+  var form = document.getElementById('bookingForm');
+  var note = document.getElementById('formNote');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
 
-  function startListening() {
-    if (!recognition) recognition = initRecognition();
-    if (!recognition) return;
-
-    isListening = true;
-    try {
-      recognition.start();
-    } catch(e) {
-      console.log(e);
-    }
-  }
-
-  function stopListening() {
-    isListening = false;
-    if (recognition) {
-      try { recognition.stop(); } catch(e) {}
-    }
-    document.getElementById('orb').classList.remove('listening');
-    document.getElementById('btnListen').classList.remove('active');
-    document.getElementById('btnListen').textContent = 'ATIVAR';
-    setStatus('SISTEMAS ONLINE');
-  }
-
-  // ========== PROCESSAR COMANDOS ==========
-  function processCommand(text) {
-    // Remove a palavra Jarvis se estiver no começo
-    let cmd = text.replace(/^jarvis[,.\s]*/i, '').trim();
-
-    // Se só falou "jarvis"
-    if (!cmd || cmd === 'jarvis') {
-      speak(random([
-        'Sim, senhor?',
-        'Às ordens.',
-        'Estou ouvindo.',
-        'Pronto para ajudar.'
-      ]));
+    var name = form.name.value.trim();
+    var phone = form.phone.value.trim();
+    if (!name || !phone) {
+      note.textContent = '* Please add your name and phone number.';
+      (name ? form.phone : form.name).focus();
       return;
     }
 
-    // Comandos
-    if (match(cmd, ['olá', 'oi', 'bom dia', 'boa tarde', 'boa noite'])) {
-      speak(random([
-        'Olá, senhor. Em que posso ser útil?',
-        'Bom dia. Sistemas online.',
-        'Às suas ordens.'
-      ]));
-    }
-    else if (match(cmd, ['horas', 'que horas', 'hora'])) {
-      const agora = new Date();
-      const h = agora.getHours().toString().padStart(2, '0');
-      const m = agora.getMinutes().toString().padStart(2, '0');
-      speak(`São ${h} horas e ${m} minutos, senhor.`);
-    }
-    else if (match(cmd, ['data', 'que dia', 'dia de hoje'])) {
-      const opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
-      const data = new Date().toLocaleDateString('pt-BR', opts);
-      speak(`Hoje é ${data}.`);
-    }
-    else if (match(cmd, ['youtube'])) {
-      speak('Abrindo o YouTube.');
-      window.open('https://www.youtube.com', '_blank');
-    }
-    else if (match(cmd, ['google']) && !match(cmd, ['pesquisar', 'pesquise'])) {
-      speak('Abrindo o Google.');
-      window.open('https://www.google.com', '_blank');
-    }
-    else if (match(cmd, ['pesquisar', 'pesquise', 'busca', 'buscar'])) {
-      let termo = cmd.replace(/pesquisar|pesquise|busca|buscar|sobre/gi, '').trim();
-      if (termo) {
-        speak(`Pesquisando por ${termo}.`);
-        window.open(`https://www.google.com/search?q=${encodeURIComponent(termo)}`, '_blank');
-      } else {
-        speak('O que o senhor deseja que eu pesquise?');
-      }
-    }
-    else if (match(cmd, ['piada', 'contar piada'])) {
-      speak(random([
-        'Por que o computador foi ao médico? Porque ele estava com um vírus.',
-        'O que o zero disse para o oito? Que cinto bonito!',
-        'Por que o programador preferiu o frio? Porque não gostava de bugs.'
-      ]));
-    }
-    else if (match(cmd, ['quem é você', 'seu nome', 'o que você é'])) {
-      speak('Eu sou o J.A.R.V.I.S., Just A Rather Very Intelligent System. Seu assistente pessoal.');
-    }
-    else if (match(cmd, ['status', 'como você está', 'tudo bem'])) {
-      speak('Todos os sistemas estão operacionais, senhor.');
-    }
-    else if (match(cmd, ['desligar', 'sair', 'tchau', 'até logo', 'dormir'])) {
-      speak('Encerrando interface. Até logo, senhor.');
-      setTimeout(stopListening, 2500);
-    }
-    else {
-      speak(random([
-        'Ainda não tenho essa função implementada, senhor.',
-        'Poderia reformular o comando?',
-        'Não compreendi completamente.'
-      ]));
-    }
-  }
+    var message =
+      'Hi Coach Lily, I\'d like to book a private jiu-jitsu lesson.\n' +
+      'Name: ' + name + '\n' +
+      'Phone: ' + phone + '\n' +
+      'Focus: ' + form.focus.value +
+      (form.note.value.trim() ? '\nAvailability: ' + form.note.value.trim() : '');
 
-  function match(text, words) {
-    return words.some(w => text.includes(w));
-  }
-
-  function random(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
-  }
-
-  // ========== UI HELPERS ==========
-  function setStatus(text, type = '') {
-    const el = document.getElementById('status');
-    el.textContent = text;
-    el.className = 'status ' + type;
-  }
-
-  function addMessage(who, text) {
-    const chat = document.getElementById('chat');
-    const div = document.createElement('div');
-    div.className = 'message ' + who;
-    const label = document.createElement('span');
-    label.className = 'label';
-    label.textContent = who === 'user' ? 'VOCÊ' : 'JARVIS';
-    div.appendChild(label);
-    div.appendChild(document.createTextNode(text));
-    chat.appendChild(div);
-    chat.scrollTop = chat.scrollHeight;
-  }
-
-  function clearChat() {
-    document.getElementById('chat').innerHTML = '';
-    addMessage('jarvis', 'Histórico limpo. Pronto para novos comandos.');
-  }
-
-  // Inicia
-  window.onload = () => {
-    // Força carregar vozes
-    setTimeout(() => { voices = synth.getVoices(); }, 500);
-
-    // Avisa se o navegador não suporta reconhecimento de voz
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      document.getElementById('btnListen').disabled = true;
-      setStatus('Reconhecimento de voz indisponível. Use Chrome ou Edge.');
-    }
-  };
+    // iOS wants "&body=", Android wants "?body=" — the "?&body=" form works on both.
+    window.location.href = 'sms:+19097212361?&body=' + encodeURIComponent(message);
+    note.textContent = '* Opening your messaging app. If nothing happens, text 909 721 2361 directly.';
+  });
 </script>
 </body>
 </html>
