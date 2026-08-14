@@ -18,13 +18,15 @@ Visual construído em cima do **ORYZO AI Style Reference**: canvas quente escuro
 
 ## Adicionar a foto
 
-O site espera **uma** foto em:
+O site espera **uma** foto dentro da pasta `assets/`, com o nome:
 
 ```
-assets/lily-01.jpg
+lily-01
 ```
 
-É a foto da Lily com a medalha do European. Basta salvar o arquivo com esse nome exato dentro da pasta `assets/`. Enquanto ela não estiver lá, o site mostra um placeholder discreto no lugar (não quebra o layout).
+A extensão pode ser `.jpg`, `.jpeg`, `.png` ou `.webp` — o site tenta todas até achar. O que importa é o nome ser `lily-01`. Enquanto o arquivo não estiver lá, o site mostra um placeholder discreto no lugar (não quebra o layout).
+
+> **Foto de iPhone:** se o arquivo for `.HEIC`, converta para JPG antes — nenhum navegador abre HEIC. No iPhone: Ajustes → Câmera → Formatos → "Mais compatível".
 
 A mesma foto é usada em dois tratamentos diferentes por CSS: colorida e escurecida no hero, e dessaturada em modo *void* na seção Method. Para adicionar mais fotos depois, é só duplicar o bloco `.reveal` e apontar para `assets/lily-02.jpg`, etc.
 

@@ -501,8 +501,8 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="top">
-  <div class="hero__media" data-photo>
-    <img src="assets/lily-01.jpg" alt="Coach Lily holding her gold medal at the IBJJF European Jiu-Jitsu Championship">
+  <div class="hero__media" data-photo="assets/lily-01">
+    <img alt="Coach Lily holding her gold medal at the IBJJF European Jiu-Jitsu Championship">
     <div class="ph"><span class="t-label muted">Photo 01 — add assets/lily-01.jpg</span></div>
   </div>
 
@@ -534,8 +534,8 @@
       <h2 class="t-heading">Isn't just a class.</h2>
     </div>
 
-    <figure class="reveal__object reveal__object--void fade" data-photo>
-      <img src="assets/lily-01.jpg" alt="Coach Lily in her gi and blue belt after the championship final">
+    <figure class="reveal__object reveal__object--void fade" data-photo="assets/lily-01">
+      <img alt="Coach Lily in her gi and blue belt after the championship final">
       <div class="ph"><span class="t-label muted">Photo 01 — add assets/lily-01.jpg</span></div>
     </figure>
 
@@ -661,13 +661,28 @@
 </footer>
 
 <script>
-  // Graceful photo placeholder: flag any figure whose image fails to load.
+  // Photo loading: try the common extensions in turn, so the file only has to be
+  // named "lily-01" — not "lily-01.jpg" exactly. If none load, show the placeholder.
+  var PHOTO_EXTS = ['jpg', 'jpeg', 'JPG', 'JPEG', 'png', 'PNG', 'webp'];
+
   document.querySelectorAll('[data-photo]').forEach(function (holder) {
     var img = holder.querySelector('img');
     if (!img) return;
-    var flag = function () { holder.classList.add('is-missing'); };
-    if (img.complete && img.naturalWidth === 0) flag();
-    img.addEventListener('error', flag);
+
+    var base = holder.getAttribute('data-photo') || 'assets/lily-01';
+    var attempt = 0;
+
+    var tryNext = function () {
+      if (attempt >= PHOTO_EXTS.length) {
+        holder.classList.add('is-missing');
+        return;
+      }
+      img.src = base + '.' + PHOTO_EXTS[attempt++];
+    };
+
+    img.addEventListener('error', tryNext);
+    img.addEventListener('load', function () { holder.classList.remove('is-missing'); });
+    tryNext();
   });
 
   // Scroll reveal
