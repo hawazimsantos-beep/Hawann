@@ -5,7 +5,14 @@ arquivo HTML/CSS/JS, sem dependências de build.
 
 ## Como usar
 
-1. **Sirva a pasta por HTTP — não abra o arquivo direto do disco.** Navegadores só
+1. Clone o repositório:
+
+   ```bash
+   git clone https://github.com/hawazimsantos-beep/Hawann.git
+   cd Hawann
+   ```
+
+2. **Sirva a pasta por HTTP — não abra o arquivo direto do disco.** Navegadores só
    liberam o microfone em origem segura (`https://` ou `localhost`); em `file://` o
    reconhecimento de voz não funciona. Na pasta do projeto:
 
@@ -14,10 +21,10 @@ arquivo HTML/CSS/JS, sem dependências de build.
    ```
 
    e acesse `http://localhost:8080`. Publicar via GitHub Pages também serve, pois é HTTPS.
-2. Use um navegador baseado em Chromium (Chrome ou Edge) — são os únicos com suporte
+3. Use um navegador baseado em Chromium (Chrome ou Edge) — são os únicos com suporte
    completo à Web Speech API.
-3. Clique no **núcleo central** para inicializar e conceda a permissão de microfone.
-4. Diga **"Bom dia, Jarvis"** para acordar o assistente. Ele responde e passa a aceitar
+4. Clique no **núcleo central** para inicializar e conceda a permissão de microfone.
+5. Diga **"Bom dia, Jarvis"** para acordar o assistente. Ele responde e passa a aceitar
    comandos até você mandar dormir.
 
 Se abrir em `file://`, sem microfone ou em um navegador sem Web Speech API, a página
