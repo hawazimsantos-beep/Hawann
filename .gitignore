@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Segredos e dados locais
+.env
+jarvis.db
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
