@@ -1,0 +1,43 @@
+# Publica o site em HTTPS via GitHub Pages.
+#
+# Serve o Jarvis por HTTPS, que é o que o navegador exige para conceder acesso
+# ao microfone: em file:// a permissão nunca é dada e o reconhecimento de voz
+# não funciona.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [claude/finish-project-n173j1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicação por vez; não cancela uma que já esteja no ar.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # enablement: true liga o Pages via API na primeira execução, então não é
+      # preciso configurar nada à mão nas settings do repositório.
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
