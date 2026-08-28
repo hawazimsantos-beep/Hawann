@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S - Assistente Pessoal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .orb {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .orb.listening {
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .chat-box {
+            background: #f7f7f7;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            height: 300px;
+            overflow-y: auto;
+            border: 2px solid #e0e0e0;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message.user .text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 15px;
+            display: inline-block;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+
+        .message.assistant .text {
+            background: white;
+            color: #333;
+            padding: 12px 16px;
+            border-radius: 15px;
+            border-left: 3px solid #667eea;
+            display: inline-block;
+            max-width: 70%;
+        }
+
+        .timestamp {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-mic {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-mic.listening {
+            animation: pulse-btn 1s infinite;
+        }
+
+        @keyframes pulse-btn {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .status {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-top: 15px;
+            min-height: 20px;
+        }
+
+        .status.error {
+            color: #e74c3c;
+        }
+
+        .status.success {
+            color: #27ae60;
+        }
+
+        .status.info {
+            color: #3498db;
+        }
+
+        .clear-btn {
+            background: #ecf0f1;
+            color: #666;
+        }
+
+        .clear-btn:hover {
+            background: #bdc3c7;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .chat-box {
+                height: 250px;
+            }
+
+            .message.user .text,
+            .message.assistant .text {
+                max-width: 90%;
+            }
+
+            .input-area {
+                flex-direction: column;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .btn-mic {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🤖</div>
+            <h1>J.A.R.V.I.S</h1>
+            <p class="subtitle">Seu Assistente Pessoal Inteligente</p>
+        </div>
+
+        <div class="orb" id="orb">👁️</div>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Digite algo ou clique no microfone..."
+                autocomplete="off"
+            >
+            <button class="btn-mic" id="micBtn" title="Clique para falar">🎤 Falar</button>
+        </div>
+
+        <div class="controls">
+            <button id="sendBtn">Enviar</button>
+            <button class="clear-btn" id="clearBtn">Limpar Chat</button>
+        </div>
+
+        <div class="status" id="status"></div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const micBtn = document.getElementById('micBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const status = document.getElementById('status');
+        const orb = document.getElementById('orb');
+
+        let isListening = false;
+        let isSpeaking = false;
+
+        // Verificar suporte a Web Speech API
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const SpeechSynthesisUtterance = window.SpeechSynthesisUtterance;
+
+        let recognition = null;
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'pt-BR';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                isListening = true;
+                micBtn.classList.add('listening');
+                orb.classList.add('listening');
+                updateStatus('🎤 Escutando...', 'info');
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                userInput.value = transcript;
+                updateStatus('✓ Transcrito com sucesso', 'success');
+            };
+
+            recognition.onerror = (event) => {
+                updateStatus('❌ Erro ao ouvir: ' + event.error, 'error');
+                stopListening();
+            };
+
+            recognition.onend = () => {
+                stopListening();
+            };
+        }
+
+        function stopListening() {
+            isListening = false;
+            micBtn.classList.remove('listening');
+            orb.classList.remove('listening');
+        }
+
+        function updateStatus(message, type = 'info') {
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'assistant'}`;
+
+            const time = new Date().toLocaleTimeString('pt-BR', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            messageDiv.innerHTML = `
+                <div class="text">${escapeHtml(text)}</div>
+                <div class="timestamp">${time}</div>
+            `;
+
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function speak(text) {
+            if (!SpeechSynthesisUtterance) {
+                updateStatus('❌ Síntese de voz não suportada', 'error');
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'pt-BR';
+            utterance.rate = 1;
+            utterance.pitch = 1;
+
+            utterance.onstart = () => {
+                isSpeaking = true;
+                orb.classList.add('listening');
+                updateStatus('🔊 Falando...', 'info');
+            };
+
+            utterance.onend = () => {
+                isSpeaking = false;
+                orb.classList.remove('listening');
+                updateStatus('✓ Pronto para ouvir', 'success');
+            };
+
+            utterance.onerror = (event) => {
+                updateStatus('❌ Erro ao falar: ' + event.error, 'error');
+                isSpeaking = false;
+                orb.classList.remove('listening');
+            };
+
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function getResponse(userMessage) {
+            const responses = {
+                'olá': 'Olá! Bem-vindo ao J.A.R.V.I.S. Como posso ajudá-lo hoje?',
+                'oi': 'Oi! Tudo bem? Como posso ser útil?',
+                'como você pode me ajudar': 'Posso ajudar com:\n• Lembretes\n• Informações\n• Cálculos\n• Conversas\n• E muito mais!',
+                'qual é a hora': new Date().toLocaleTimeString('pt-BR'),
+                'que dia é hoje': new Date().toLocaleDateString('pt-BR'),
+                'me ajude': 'Estou aqui para ajudar! Diga-me o que você precisa.',
+                'obrigado': 'De nada! Sempre feliz em ajudar.',
+                'tchau': 'Até logo! Tenha um ótimo dia!',
+                'sair': 'Até logo! Tenha um ótimo dia!',
+            };
+
+            const lowerMessage = userMessage.toLowerCase().trim();
+
+            for (const [key, value] of Object.entries(responses)) {
+                if (lowerMessage.includes(key)) {
+                    return value;
+                }
+            }
+
+            return `Você disse: "${userMessage}"\n\nNesta versão simples, posso entender comandos básicos. Diga "como você pode me ajudar" para saber mais!`;
+        }
+
+        function processMessage() {
+            const message = userInput.value.trim();
+
+            if (!message) {
+                updateStatus('Digite algo antes de enviar', 'error');
+                return;
+            }
+
+            addMessage(message, true);
+            userInput.value = '';
+            updateStatus('Processando...', 'info');
+
+            setTimeout(() => {
+                const response = getResponse(message);
+                addMessage(response, false);
+                speak(response);
+                updateStatus('✓ Pronto', 'success');
+            }, 500);
+        }
+
+        // Event Listeners
+        sendBtn.addEventListener('click', processMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') processMessage();
+        });
+
+        micBtn.addEventListener('click', () => {
+            if (!recognition) {
+                updateStatus('❌ Microfone não suportado neste navegador', 'error');
+                return;
+            }
+
+            if (isListening) {
+                recognition.stop();
+                stopListening();
+            } else {
+                try {
+                    recognition.start();
+                } catch (e) {
+                    updateStatus('❌ Erro ao iniciar microfone', 'error');
+                }
+            }
+        });
+
+        clearBtn.addEventListener('click', () => {
+            chatBox.innerHTML = '';
+            userInput.value = '';
+            updateStatus('Chat limpo', 'info');
+        });
+
+        // Inicialização
+        window.addEventListener('load', () => {
+            if (recognition) {
+                updateStatus('✓ Pronto! Use o microfone ou digite', 'success');
+            } else {
+                updateStatus('⚠️ Microfone não suportado. Use apenas texto.', 'info');
+            }
+        });
+    </script>
+</body>
+</html>
