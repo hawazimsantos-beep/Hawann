@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site 4K com Movimentos de Tela</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        nav .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+            perspective: 1000px;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a2a5c 50%, #0f3a7d 100%);
+            z-index: -1;
+            transform: translateY(0);
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            transform: translateZ(0);
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #00d4ff, #00ff88, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 1s ease-out;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 50px;
+            color: #b0c4de;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 16px 50px;
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.3);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 30px 80px rgba(0, 212, 255, 0.5);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Parallax Section */
+        .parallax-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 100px 0;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+        }
+
+        .parallax-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(10, 14, 39, 0.85);
+            padding: 60px 80px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            max-width: 800px;
+        }
+
+        .parallax-content h2 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            color: #00d4ff;
+        }
+
+        .parallax-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #b0c4de;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 120px 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 153, 255, 0.05));
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #00d4ff;
+        }
+
+        .feature-card p {
+            color: #b0c4de;
+            line-height: 1.6;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .scroll-progress {
+            width: 3px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .scroll-bar {
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(180deg, #00d4ff, #00ff88);
+            transition: height 0.1s ease;
+            border-radius: 3px;
+        }
+
+        /* Floating Objects */
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        .float-1 {
+            animation-delay: 0s;
+        }
+
+        .float-2 {
+            animation-delay: 1s;
+        }
+
+        .float-3 {
+            animation-delay: 2s;
+        }
+
+        /* Gradient Text Animation */
+        .gradient-text {
+            background: linear-gradient(90deg, #00d4ff, #00ff88, #ff006e, #00d4ff);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% center;
+            }
+            50% {
+                background-position: 100% center;
+            }
+            100% {
+                background-position: 0% center;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 60px;
+            text-align: center;
+            color: #b0c4de;
+        }
+
+        footer p {
+            margin-bottom: 20px;
+        }
+
+        footer .social-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        footer .social-links a {
+            color: #00d4ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            color: #00ff88;
+        }
+
+        /* Responsive */
+        @media (max-width: 1920px) {
+            .hero h1 {
+                font-size: 60px;
+            }
+
+            .hero p {
+                font-size: 20px;
+            }
+
+            nav {
+                padding: 0 40px;
+            }
+
+            nav .nav-links {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            nav {
+                padding: 0 30px;
+            }
+
+            nav .nav-links {
+                gap: 20px;
+                font-size: 14px;
+            }
+
+            .features {
+                padding: 80px 40px;
+            }
+
+            .parallax-content {
+                padding: 40px 60px;
+                margin: 0 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+                height: 60px;
+            }
+
+            nav .logo {
+                font-size: 20px;
+            }
+
+            nav .nav-links {
+                gap: 15px;
+                font-size: 12px;
+            }
+
+            .hero {
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .features {
+                padding: 60px 20px;
+                gap: 20px;
+            }
+
+            .parallax-content {
+                padding: 30px 40px;
+                font-size: 14px;
+            }
+
+            .scroll-indicator {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">✨ 4K Digital</div>
+        <ul class="nav-links">
+            <li><a onclick="scrollToSection('hero')">Início</a></li>
+            <li><a onclick="scrollToSection('features')">Recursos</a></li>
+            <li><a onclick="scrollToSection('parallax')">Demonstração</a></li>
+            <li><a onclick="scrollToSection('contact')">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-background"></div>
+        <canvas id="starsCanvas" class="stars"></canvas>
+
+        <div class="hero-content">
+            <h1 class="floating float-1">Bem-vindo ao</h1>
+            <h1 class="gradient-text floating float-2">Futuro Digital 4K</h1>
+            <p class="floating float-3">Experiência visual imersiva com movimentos suaves e animações fluidas</p>
+            <button class="hero-btn" onclick="document.getElementById('features').scrollIntoView()">
+                Explorar Agora ↓
+            </button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Design Responsivo</h3>
+            <p>Otimizado para 4K e todas as resoluções. Adapta-se perfeitamente a qualquer tamanho de tela.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Performance Ultra</h3>
+            <p>Animações suaves com GPU acceleration. Experiência fluida em 60+ FPS.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌊</div>
+            <h3>Paralax Dinâmico</h3>
+            <p>Efeitos parallax inteligentes que respondem ao scroll e movimento do mouse.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h3>Efeitos Visuais</h3>
+            <p>Gradientes animados, transições suaves e sombras dinâmicas em tempo real.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Mobile Friendly</h3>
+            <p>Funciona perfeitamente em smartphones, tablets e desktops. Experiência unificada.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Moderno e Rápido</h3>
+            <p>Desenvolvido com as últimas tecnologias web. Carregamento instantâneo.</p>
+        </div>
+    </section>
+
+    <!-- Parallax Section -->
+    <section class="parallax-section" id="parallax">
+        <div class="parallax-bg" style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 153, 255, 0.05));"></div>
+        <div class="parallax-content">
+            <h2>Movimento de Tela Fluido</h2>
+            <p>Deslize pela página e veja os efeitos parallax em ação. Cada elemento se move de forma harmoniosa, criando uma experiência visual imersiva e moderna.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="features" id="contact">
+        <div class="feature-card" style="grid-column: 1/-1;">
+            <div class="feature-icon">💬</div>
+            <h3>Pronto para começar?</h3>
+            <p>Adapte este site para suas necessidades. Personalize cores, conteúdo e adicione funcionalidades específicas do seu negócio.</p>
+        </div>
+    </section>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+        <div class="scroll-progress">
+            <div class="scroll-bar" id="scrollBar"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Site 4K com Movimentos. Criado com ❤️ usando HTML, CSS e JavaScript</p>
+        <div class="social-links">
+            <a href="#">GitHub</a>
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script>
+        // Gerar estrelas no canvas
+        function createStars() {
+            const canvas = document.getElementById('starsCanvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const stars = 100;
+            for (let i = 0; i < stars; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const radius = Math.random() * 1.5;
+                const opacity = Math.random() * 0.5 + 0.3;
+
+                ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Parallax effect
+        function handleParallax() {
+            const parallaxElements = document.querySelectorAll('.parallax-bg');
+            const scrollPosition = window.scrollY;
+
+            parallaxElements.forEach(element => {
+                const elementOffset = element.parentElement.offsetTop;
+                const distance = scrollPosition - elementOffset;
+                const yPos = distance * 0.5;
+
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        }
+
+        // Scroll progress bar
+        function updateScrollBar() {
+            const scrollBar = document.getElementById('scrollBar');
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = window.scrollY;
+            const scrollPercent = (scrolled / scrollHeight) * 100;
+
+            scrollBar.style.height = scrollPercent + '%';
+        }
+
+        // Mouse parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                const x = (e.clientX / window.innerWidth - 0.5) * 20;
+                const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+                heroContent.style.transform = `translateZ(0) translate(${x}px, ${y}px)`;
+            }
+        });
+
+        // Scroll events
+        document.addEventListener('scroll', () => {
+            handleParallax();
+            updateScrollBar();
+        });
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Intersection Observer para animações ao scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Resize handler
+        window.addEventListener('resize', createStars);
+
+        // Initialize
+        createStars();
+        updateScrollBar();
+    </script>
+</body>
+</html>
